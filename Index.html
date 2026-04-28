@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Vuoi essere la mia Valentina?</title>
+
+<style>
+body {
+text-align: center;
+font-family: Arial, sans-serif;
+background: #ffe6f0;
+overflow: hidden;
+}
+
+h1 {
+color: #d63384;
+margin-top: 80px;
+}
+
+#countdown {
+font-size: 20px;
+margin: 20px;
+color: #333;
+}
+
+button {
+padding: 15px 30px;
+font-size: 18px;
+margin: 20px;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+}
+
+#yesBtn {
+background-color: #ff4d6d;
+color: white;
+}
+
+#noBtn {
+background-color: gray;
+color: white;
+position: absolute;
+}
+
+.heart {
+position: fixed;
+color: red;
+font-size: 24px;
+animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+0% {
+transform: translateY(-10px);
+opacity: 1;
+}
+100% {
+transform: translateY(100vh);
+opacity: 0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Vuoi essere la mia Valentina? ❤️</h1>
+
+<div id="countdown"></div>
+
+<button id="yesBtn" onclick="yesClick()">Sì 💖</button>
+<button id="noBtn">No 😢</button>
+
+<script>
+// COUNTDOWN SAN VALENTINO
+function updateCountdown() {
+const now = new Date();
+let year = now.getFullYear();
+
+let valentines = new Date(year, 1, 14); // 14 Febbraio
+
+if (now > valentines) {
+valentines = new Date(year + 1, 1, 14);
+}
+
+const diff = valentines - now;
+
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+const minutes = Math.floor((diff / (1000 * 60)) % 60);
+const seconds = Math.floor((diff / 1000) % 60);
+
+document.getElementById("countdown").innerText =
+`Mancano ${days}g ${hours}h ${minutes}m ${seconds}s a San Valentino ❤️`;
+}
+
+setInterval(updateCountdown, 1000);
+
+// BOTTONE NO CHE SCAPPA
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+const x = Math.random() * window.innerWidth;
+const y = Math.random() * window.innerHeight;
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+});
+
+// CLICK SI → CUORI
+function yesClick() {
+document.body.innerHTML = "<h1>Lo sapevo! Ti amo ❤️</h1>";
+
+setInterval(createHeart, 200);
+}
+
+function createHeart() {
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerText = "❤️";
+
+heart.style.left = Math.random() * window.innerWidth + "px";
+
+document.body.appendChild(heart);
+
+setTimeout(() => {
+heart.remove();
+}, 3000);
+}
+</script>
+
+</body>
+</html>
